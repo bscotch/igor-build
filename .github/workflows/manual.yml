@@ -6,19 +6,19 @@ on:
       runtime:
         description: "Target runtime"
         required: false
-        default: "2024.1400.5.1033"
+        default: "2026.1.1.30"
       runner:
         description: "Runner"
         required: false
-        default: "ubuntu-latest"
+        default: "macos-latest"
       platform:
         description: "Platform"
         required: false
-        default: "android"
+        default: "mac"
       yyc:
         description: "y"
         required: false
-        default: "false"
+        default: "true"
 permissions:
   contents: write
 
