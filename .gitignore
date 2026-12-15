@@ -10,3 +10,4 @@ runtimes
 .env
 dist/package.json
 out
+.DS_Store

@@ -1,19 +1,20 @@
 {
   "include": ["src/**/*.ts"],
   "compilerOptions": {
-    "target": "es2017",
-    "module": "es2020",
+    "target": "es2022",
+    "module": "es2022",
     "lib": ["es2020"],
     "outDir": "./build",
     "sourceMap": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    // "strict": true,
+    "strict": false,
+    "types": ["node", "mocha"],
     "checkJs": true,
     "allowJs": true,
     "skipLibCheck": true,
-    "baseUrl": ".",
+    "rootDir": "./src",
     "paths": {
       /*
         Allow using e.g. `import '@/sample-module' instead of using relative paths.
@@ -28,9 +29,9 @@
         (Note that using a "$" instead of "@" makes it less ambiguous if you are referring
         to a local or npm module.)
       */
-      "@/*": ["src/lib/*"],
-      "$/*": ["src/*"],
-      "$test/*": ["src/test/*"]
+      "@/*": ["./src/lib/*"],
+      "$/*": ["./src/*"],
+      "$test/*": ["./src/test/*"]
     }
   }
 }
