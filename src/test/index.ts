@@ -49,6 +49,7 @@ describe("GMS Compile", async function () {
           destinationDir: outDir,
           yyc,
           config,
+          extraArgs: platform == "android" ? ["/ac=/j=1"] : [],
         };
         const compiler = new Gms2Compile(options);
         const child = await compiler.build();

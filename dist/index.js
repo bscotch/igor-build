@@ -47737,6 +47737,7 @@ class Gms2Compile {
     yyc = true;
     runtimePath;
     gxPackageType;
+    extraArgs;
     constructor(options) {
         this.userDir = options.userDir;
         this.projectDir = options.projectDir;
@@ -47755,6 +47756,7 @@ class Gms2Compile {
                 `${this.baseName}.${Gms2Compile.inferOutputExtension(this.exportPlatform)}`;
         this.yyc = options.yyc;
         this.gxPackageType = options.gxPackageType || "OperaGXPackage_Zip";
+        this.extraArgs = options.extraArgs || [];
         this.localSettings = lib_default().readJSONSync(__WEBPACK_EXTERNAL_MODULE_path_join__(this.userDir, "local_settings.json"));
         this.targetRuntime = this.localSettings["targetRuntime"];
         this.runtimePath = //Infer the runtime path
@@ -47902,6 +47904,7 @@ class Gms2Compile {
         }
         const buildOptimization = this.yyc ? "YYC" : "VM";
         args.push(`/uf=${this.userDir}`, `/rp=${this.runtimePath}`, `/cache=${buildCache}`, `/temp=${buildTempDir}`, `/of=${__WEBPACK_EXTERNAL_MODULE_path_join__(buildTempDir, this.baseName + ".win")}`, `/tf=${__WEBPACK_EXTERNAL_MODULE_path_join__(this.destinationDir, this.name)}`, `/config=${this.config}`, `/runtime=${buildOptimization}`, "/v", "/ic", "/cr");
+        args.push(...this.extraArgs);
         let projectDir = `${this.projectDir}`;
         if (__WEBPACK_EXTERNAL_MODULE_os_platform__() === "win32") {
             projectDir = `"${this.projectDir}"`;
@@ -48001,6 +48004,7 @@ async function run() {
         const save_logs = getInput("save-logs") !== "false";
         const name = getInput("name");
         const gxPackageType = getInput("gx-package-type");
+        const igorArgs = getMultilineInput("igor-args");
         if (!platform) {
             platform = "windows";
             if (__WEBPACK_EXTERNAL_MODULE_os_default__.type() == "Darwin") {
@@ -48018,6 +48022,7 @@ async function run() {
             config,
             name,
             gxPackageType: gxPackageType,
+            extraArgs: igorArgs,
         };
         const compiler = new Gms2Compile(options);
         const child = await compiler.build();

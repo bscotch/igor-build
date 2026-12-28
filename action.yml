@@ -23,6 +23,8 @@ inputs:
     default: "OperaGXPackage_Zip"
   name:
     description: "Desired executable name with extension."
+  igor-args:
+    description: "Extra arguments to pass to Igor, one per line, such as `/ac=/j=1`. They are placed before the project path."
 outputs:
   out-dir:
     description: "The directory containing the export."

@@ -49,6 +49,13 @@ Used in tandem with [bscotch/igor-setup](https://github.com/bscotch/igor-setup),
     # The package type for GX.games export. Must be `OperaGXPackage_Zip`, `OperaGXPackage_Gamestrip`, or `OperaGXPackage_Wallpaper`
     # Optional. Default is `OperaGXPackage_Zip`.
     gx-package-type:
+
+    # Extra arguments to pass to Igor, one per line. They are placed before the project path.
+    # For example, `/ac=/j=1` runs the asset compiler on one thread, which avoids a hang
+    # that can happen on Linux and macOS runners.
+    # Optional.
+    igor-args: |
+      /ac=/j=1
 ```
 
 ### Outputs

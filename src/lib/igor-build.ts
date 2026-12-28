@@ -72,6 +72,11 @@ export interface Gms2CompileOptions {
     | "OperaGXPackage_Gamestrip"
     | "OperaGXPackage_Wallpaper"
     | string;
+  /**
+   * Extra arguments passed to Igor as is, placed before the project path,
+   * for example `/ac=/j=1`.
+   */
+  extraArgs?: string[];
 }
 
 export class Gms2Compile {
@@ -91,6 +96,7 @@ export class Gms2Compile {
     | "OperaGXPackage_Gamestrip"
     | "OperaGXPackage_Wallpaper"
     | string;
+  private extraArgs: string[];
 
   constructor(options: Gms2CompileOptions) {
     this.userDir = options.userDir;
@@ -114,6 +120,7 @@ export class Gms2Compile {
 
     this.yyc = options.yyc;
     this.gxPackageType = options.gxPackageType || "OperaGXPackage_Zip";
+    this.extraArgs = options.extraArgs || [];
 
     this.localSettings = fs.readJSONSync(
       join(this.userDir, "local_settings.json"),
@@ -307,6 +314,8 @@ export class Gms2Compile {
       "/ic",
       "/cr",
     );
+
+    args.push(...this.extraArgs);
 
     let projectDir = `${this.projectDir}`;
     if (platform() === "win32") {

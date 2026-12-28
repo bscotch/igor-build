@@ -14,6 +14,7 @@ export async function run() {
     const save_logs = core.getInput("save-logs") !== "false";
     const name = core.getInput("name");
     const gxPackageType = core.getInput("gx-package-type");
+    const igorArgs = core.getMultilineInput("igor-args");
 
     if (!platform) {
       platform = "windows";
@@ -32,6 +33,7 @@ export async function run() {
       config,
       name,
       gxPackageType: gxPackageType,
+      extraArgs: igorArgs,
     };
 
     const compiler = new Gms2Compile(options);
